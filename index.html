@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Analyst Portfolio | Dashboard Propam</title>
+  <meta name="description"
+    content="Portfolio dashboard seorang Data Analyst dengan visualisasi interaktif data Propam Polri." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* =====================================================
+       CSS DESIGN SYSTEM
+    ===================================================== */
+    :root {
+      --primary: #1a56db;
+      --primary-light: #3b82f6;
+      --primary-pale: #dbeafe;
+      --danger: #dc2626;
+      --danger-light: #ef4444;
+      --danger-pale: #fee2e2;
+      --success: #16a34a;
+      --success-pale: #dcfce7;
+      --warning: #d97706;
+      --warning-pale: #fef3c7;
+      --orange: #ea580c;
+      --orange-pale: #ffedd5;
+      --teal: #0d9488;
+      --teal-pale: #ccfbf1;
+
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, .10), 0 2px 4px rgba(0, 0, 0, .06);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, .12), 0 4px 8px rgba(0, 0, 0, .08);
+      --radius: 12px;
+      --radius-lg: 18px;
+      --transition: all .22s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================
+       LANDING PAGE
+    ===================================================== */
+    #landing {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #1a56db 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative blobs */
+    #landing::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, .3) 0%, transparent 70%);
+      top: -150px;
+      right: -150px;
+      animation: blobFloat 8s ease-in-out infinite;
+    }
+
+    #landing::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, .25) 0%, transparent 70%);
+      bottom: -100px;
+      left: -100px;
+      animation: blobFloat 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes blobFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-30px) scale(1.05);
+      }
+    }
+
+    .landing-card {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      width: 90%;
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 24px;
+      padding: 60px 50px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, .4);
+      animation: fadeSlideUp .8s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .landing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, .25);
+      border: 1px solid rgba(59, 130, 246, .4);
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .landing-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: #60a5fa;
+      border-radius: 50%;
+      animation: pulse 1.8s ease infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.8);
+      }
+    }
+
+    .landing-card h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .landing-card h1 span {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .landing-card p {
+      font-size: 17px;
+      color: rgba(255, 255, 255, .75);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .landing-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: var(--transition);
+      letter-spacing: .2px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(59, 130, 246, .45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(59, 130, 246, .6);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, .3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, .2);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, .45);
+      font-size: 12px;
+      font-weight: 500;
+      animation: bounce 2s ease infinite;
+    }
+
+    .scroll-indicator svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(8px);
+      }
+    }
+
+    /* =====================================================
+       DASHBOARD SECTION
+    ===================================================== */
+    #dashboard {
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ---- Top navbar ---- */
+    .dash-nav {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dash-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .dash-nav-brand .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dash-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .dash-date {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .6);
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: #fff;
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, .22);
+    }
+
+    /* ---- Alert banner ---- */
+    .alert-banner {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-bottom: 2px solid #f59e0b;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #78350f;
+    }
+
+    .alert-banner svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: #d97706;
+    }
+
+    /* ---- Dashboard content ---- */
+    .dash-content {
+      padding: 28px 32px 40px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .dash-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 18px;
+    }
+
+    /* ---- KPI Cards Row ---- */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid transparent;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      opacity: .06;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card.blue {
+      border-left-color: var(--primary);
+    }
+
+    .kpi-card.blue::after {
+      background: var(--primary);
+    }
+
+    .kpi-card.red {
+      border-left-color: var(--danger);
+    }
+
+    .kpi-card.red::after {
+      background: var(--danger);
+    }
+
+    .kpi-card.green {
+      border-left-color: var(--success);
+    }
+
+    .kpi-card.green::after {
+      background: var(--success);
+    }
+
+    .kpi-card.orange {
+      border-left-color: var(--orange);
+    }
+
+    .kpi-card.orange::after {
+      background: var(--orange);
+    }
+
+    .kpi-card.teal {
+      border-left-color: var(--teal);
+    }
+
+    .kpi-card.teal::after {
+      background: var(--teal);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card.blue .kpi-icon {
+      background: var(--primary-pale);
+      color: var(--primary);
+    }
+
+    .kpi-card.red .kpi-icon {
+      background: var(--danger-pale);
+      color: var(--danger);
+    }
+
+    .kpi-card.green .kpi-icon {
+      background: var(--success-pale);
+      color: var(--success);
+    }
+
+    .kpi-card.orange .kpi-icon {
+      background: var(--orange-pale);
+      color: var(--orange);
+    }
+
+    .kpi-card.teal .kpi-icon {
+      background: var(--teal-pale);
+      color: var(--teal);
+    }
+
+    /* ---- 2-col grid ---- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-left-wide {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* ---- Chart Card ---- */
+    .chart-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .chart-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ---- Info icon & tooltip ---- */
+    .info-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .info-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary-pale);
+      color: var(--primary);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: var(--transition);
+      font-style: italic;
+      font-family: Georgia, serif;
+    }
+
+    .info-icon:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .sql-tooltip {
+      display: none;
+      position: absolute;
+      top: 34px;
+      right: 0;
+      width: 520px;
+      max-width: 90vw;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      z-index: 999;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+      animation: tooltipFadeIn .18s ease;
+    }
+
+    @keyframes tooltipFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sql-tooltip-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sql-tooltip pre {
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 360px;
+      overflow-y: auto;
+      line-height: 1.6;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+
+    /* SQL syntax highlight colours */
+    .sql-tooltip pre .kw {
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .sql-tooltip pre .fn {
+      color: #a78bfa;
+    }
+
+    .sql-tooltip pre .st {
+      color: #86efac;
+    }
+
+    .sql-tooltip pre .cm {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .info-icon-wrap:hover .sql-tooltip {
+      display: block;
+    }
+
+    /* ---- Map image ---- */
+    .map-img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* ---- Metric source cards ---- */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .metric-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .metric-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-item-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+
+    .metric-item-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .metric-item-pct {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    .pct-high {
+      background: var(--primary-pale);
+      color: var(--primary);
+    }
+
+    .pct-med {
+      background: var(--success-pale);
+      color: var(--success);
+    }
+
+    .pct-low {
+      background: var(--warning-pale);
+      color: var(--warning);
+    }
+
+    .pct-xlow {
+      background: var(--orange-pale);
+      color: var(--orange);
+    }
+
+    /* ---- Horizontal bar chart ---- */
+    .h-bar-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 9px;
+      gap: 10px;
+    }
+
+    .h-bar-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      width: 200px;
+      flex-shrink: 0;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .h-bar-track {
+      flex: 1;
+      height: 18px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .h-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width .8s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .h-bar-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ---- Table ---- */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .data-table thead th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .data-table tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover td {
+      background: var(--surface-2);
+    }
+
+    .data-table .num {
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    /* ---- Legend ---- */
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* ---- Polres popup ---- */
+    .polda-popup h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .polda-popup p {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .polda-popup ul {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+    }
+
+    .polda-popup ul li {
+      font-size: 11.5px;
+      color: #334155;
+      padding: 3px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .polda-popup ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* ---- Progress bar horizontal ---- */
+    .progress-row {
+      margin-bottom: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .progress-top span:last-child {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 1s ease;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1100px) {
+      .kpi-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-left-wide {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .dash-content {
+        padding: 18px 16px 32px;
+      }
+
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-card {
+        padding: 40px 28px;
+      }
+
+      .sql-tooltip {
+        width: 320px;
+        right: auto;
+        left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+     SECTION 1 — LANDING PAGE
+===================================================== -->
+  <section id="landing">
+    <div class="landing-card">
+      <div class="landing-badge">
+        <span class="dot"></span>
+        Data Analyst Portfolio
+      </div>
+
+      <h1>Welcome to my<br /><span>Portfolio Dashboard</span></h1>
+
+      <p>
+        Welcome to Taswiyahs Portfolio Dashboard. I have experience as a Data Analyst.
+        Check the links below to explore the projects I have completed.
+      </p>
+
+      <div class="landing-buttons">
+        <a id="btn-looker" href="https://lnkd.in/p/g2UTwsnA" target="_blank" rel="noopener noreferrer"
+          class="btn btn-outline">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+          My Looker Portfolio
+        </a>
+
+        <button id="btn-dashboard" class="btn btn-primary" onclick="scrollToDashboard()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          Dashboard Portfolio
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+      </svg>
+      Scroll
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+     SECTION 2 — DASHBOARD
+===================================================== -->
+  <section id="dashboard">
+
+    <!-- Navbar -->
+    <nav class="dash-nav">
+      <div class="dash-nav-brand">
+        <div class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#fff"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0
+                   0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0
+                   0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        Dashboard Propam Polri
+      </div>
+      <div class="dash-nav-right">
+        <span class="dash-date" id="currentDate"></span>
+        <button class="btn-back" onclick="scrollToLanding()">← Kembali</button>
+      </div>
+    </nav>
+
+    <!-- Alert banner -->
+    <div class="alert-banner">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732
+               4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <strong>Perhatian:</strong>&nbsp;
+      All data displayed in this dashboard is dummy data and is intended for portfolio demonstration purposes only.
+    </div>
+
+    <div class="dash-content">
+
+      <!-- ---- KPI Row ---- -->
+      <p class="dash-section-title">Ringkasan Laporan</p>
+      <div class="kpi-row">
+        <div class="kpi-card blue">
+          <div class="kpi-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586
+                     a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2
+                     2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div class="kpi-label">Total Laporan Masuk</div>
+          <div class="kpi-value">12,842</div>
+          <div class="kpi-sub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24"
+              stroke="#16a34a" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7 7 7" />
+            </svg>
+            <span style="color:#16a34a">+12.4%</span>&nbsp;vs bulan lalu
+          </div>
+        </div>
+
+        <div class="kpi-card red">
+          <div class="kpi-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01" />
+            </svg>
+          </div>
+          <div class="kpi-label">Sedang Diproses</div>
+          <div class="kpi-value">1,247</div>
+          <div class="kpi-sub" style="color:var(--danger)">● Butuh perhatian</div>
+        </div>
+
+        <div class="kpi-card green">
+          <div class="kpi-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="kpi-label">Selesai Ditangani</div>
+          <div class="kpi-value">9,834</div>
+          <div class="kpi-sub" style="color:var(--success)">76.6% dari total</div>
+        </div>
+
+        <div class="kpi-card orange">
+          <div class="kpi-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7
+                     20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002
+                     0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div class="kpi-label">Jumlah Terlapor</div>
+          <div class="kpi-value">8,619</div>
+          <div class="kpi-sub">anggota Polri</div>
+        </div>
+
+        <div class="kpi-card teal">
+          <div class="kpi-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <div class="kpi-label">Rata-rata Penyelesaian</div>
+          <div class="kpi-value">18<span style="font-size:18px;font-weight:500"> hr</span></div>
+          <div class="kpi-sub" style="color:var(--teal)">↓ 2 hr dari target</div>
+        </div>
+      </div>
+
+      <!-- ---- VIZ 1: Map + VIZ 2: Metric ---- -->
+      <div style="margin-bottom: 20px;">
+        <!-- Map Card -->
+        <div class="chart-card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Peta Sebaran Laporan Paminal</div>
+              <div class="card-subtitle">Klik wilayah Polda untuk rincian Polres</div>
+            </div>
+            <div class="info-icon-wrap">
+              <button class="info-icon" aria-label="SQL Query">i</button>
+              <div class="sql-tooltip">
+                <div class="sql-tooltip-header">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24"
+                    stroke="#64748b" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8
+                           4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                  </svg>
+                  SQL Query — Regional Ticket Distribution
+                </div>
+                <pre id="sqlQuery1"></pre>
+              </div>
+            </div>
+          </div>
+
+          <img src="Peta.png" alt="Peta Sebaran Laporan Paminal" class="map-img" />
+
+          <div class="map-legend" style="margin-top:12px;">
+            <span style="font-weight:600;color:var(--text-secondary);margin-right:4px;">Terendah</span>
+            <span class="legend-dot" style="background:#dbeafe"></span>
+            <span class="legend-dot" style="background:#93c5fd"></span>
+            <span class="legend-dot" style="background:#3b82f6"></span>
+            <span class="legend-dot" style="background:#f59e0b"></span>
+            <span class="legend-dot" style="background:#dc2626"></span>
+            <span style="font-weight:600;color:var(--text-secondary);margin-left:4px;">Tertinggi</span>
+          </div>
+        </div>
+
+        <!-- Metric Sumber Card -->
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Metric Sumber</div>
+              <div class="card-subtitle">Distribusi laporan berdasarkan sumber pengaduan</div>
+            </div>
+            <div class="info-icon-wrap">
+              <button class="info-icon" aria-label="SQL Query">i</button>
+              <div class="sql-tooltip">
+                <div class="sql-tooltip-header">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24"
+                    stroke="#64748b" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8
+                           4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                  </svg>
+                  SQL Query — Source Channel Metrics
+                </div>
+                <pre id="sqlQuery2"></pre>
+              </div>
+            </div>
+          </div>
+          <div class="metric-grid" id="metricContainer"></div>
+        </div>
+      </div>
+
+      <!-- ---- VIZ 3: Penanganan Mabes + right col ---- -->
+      <div class="grid-left-wide">
+        <!-- Left: horizontal bar chart -->
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Penanganan di MABES/POLDA</div>
+              <div class="card-subtitle">Menampilkan jumlah aduan yang sedang ditangani Paminal</div>
+            </div>
+            <div class="info-icon-wrap">
+              <button class="info-icon" aria-label="SQL Query">i</button>
+              <div class="sql-tooltip">
+                <div class="sql-tooltip-header">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24"
+                    stroke="#64748b" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8
+                           4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                  </svg>
+                  SQL Query — Handling Load by Regional Unit
+                </div>
+                <pre id="sqlQuery3"></pre>
+              </div>
+            </div>
+          </div>
+          <div id="mabesContainer" style="max-height:520px;overflow-y:auto;padding-right:4px;"></div>
+        </div>
+
+        <!-- Right column -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <!-- Pertimbangan Henti Lidik -->
+          <div class="chart-card" style="flex:1;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Pertimbangan Henti Lidik</div>
+                <div class="card-subtitle">Menampilkan alasan henti lidik di Paminal</div>
+              </div>
+            </div>
+            <div id="hentiContainer"></div>
+          </div>
+
+          <!-- Tujuan Limpah Paminal -->
+          <div class="chart-card" style="flex:1;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Tujuan Limpah Paminal</div>
+                <div class="card-subtitle">Satker yang menangani aduan setelah limpah paminal</div>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table" id="limpahTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- VIZ 4+: Additional charts ---- -->
+      <p class="dash-section-title" style="margin-top:8px;">Analisis Tambahan</p>
+
+      <div class="grid-2">
+        <!-- Kategori Pelanggaran -->
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Kategori Pelanggaran</div>
+              <div class="card-subtitle">Distribusi jenis pelanggaran oleh anggota Polri</div>
+            </div>
+          </div>
+          <canvas id="kategoriChart" height="220"></canvas>
+        </div>
+
+        <!-- Tren Bulanan -->
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Tren Laporan Bulanan</div>
+              <div class="card-subtitle">Jumlah laporan masuk per bulan (2024)</div>
+            </div>
+          </div>
+          <canvas id="trenChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Sub Kategori -->
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Sub Kategori Pelanggaran</div>
+              <div class="card-subtitle">Rincian sub-kategori teratas</div>
+            </div>
+          </div>
+          <div id="subKatContainer"></div>
+        </div>
+
+        <!-- Wujud Perbuatan -->
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Wujud Perbuatan</div>
+              <div class="card-subtitle">Jenis perbuatan yang dilaporkan</div>
+            </div>
+          </div>
+          <div id="wujudContainer"></div>
+        </div>
+
+        <!-- Status Penyelesaian Donut -->
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Status Penyelesaian</div>
+              <div class="card-subtitle">Proporsi status penanganan laporan</div>
+            </div>
+          </div>
+          <canvas id="statusChart" height="230"></canvas>
+        </div>
+      </div>
+
+    </div><!-- /dash-content -->
+  </section>
+
+  <!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+  <script>
+    /* --------------------------------------------------
+       Utility
+    -------------------------------------------------- */
+    function scrollToDashboard() {
+      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+    }
+    function scrollToLanding() {
+      document.getElementById('landing').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Current date
+    (function () {
+      const el = document.getElementById('currentDate');
+      const now = new Date();
+      el.textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+    })();
+
+    /* --------------------------------------------------
+       SQL QUERIES  (from Query Propam.xlsx)
+    -------------------------------------------------- */
+    const SQL_QUERIES = {
+      map: `WITH latest_agent_detail AS (
+    SELECT *
+    FROM (
+        SELECT
+            tad.ticket_id,
+            tad.agent_id,
+            tad.status,
+            tad.updated_at,
+            row_number() OVER (
+                PARTITION BY tad.ticket_id, tad.agent_id
+                ORDER BY tad.updated_at DESC NULLS LAST
+            ) AS rn
+        FROM ops.ticket_agent_detail tad
+        WHERE COALESCE(lower(tad.status::text), '') <> 'open'
+    ) x
+    WHERE rn = 1
+),
+
+latest_routing AS (
+    SELECT *
+    FROM (
+        SELECT
+            tr.ticket_id,
+            tr.agent_id,
+            tr.region_code,
+            tr.branch_code,
+            tr.branch,
+            tr.handling_dept,
+            tr.updated_at,
+            row_number() OVER (
+                PARTITION BY tr.ticket_id, tr.agent_id
+                ORDER BY tr.updated_at DESC NULLS LAST
+            ) AS rn
+        FROM ops.ticket_routing tr
+    ) x
+    WHERE rn = 1
+      AND handling_dept = 'COMPLIANCE'
+),
+
+base AS (
+    SELECT
+        r.region_code,
+        r.branch_code,
+        rgd.name AS region,
+        r.branch,
+        r.agent_id,
+        r.ticket_id
+    FROM latest_routing r
+    JOIN latest_agent_detail ad
+      ON ad.ticket_id::text = r.ticket_id::text
+     AND ad.agent_id::text = r.agent_id::text
+    JOIN dimension.region_dimension rgd
+      ON rgd.code::text = r.region_code::text
+    WHERE r.region_code IS NOT NULL
+),
+
+region_total AS (
+    SELECT
+        region_code,
+        region,
+        count(DISTINCT ticket_id) AS total_gabungan,
+        count(DISTINCT ticket_id) FILTER (
+            WHERE branch_code IS NULL
+        ) AS jumlah_tiket_region
+    FROM base
+    GROUP BY region_code, region
+),
+
+branch_total AS (
+    SELECT
+        region_code,
+        branch_code,
+        branch,
+        count(DISTINCT ticket_id) AS jumlah_tiket
+    FROM base
+    WHERE branch_code IS NOT NULL
+    GROUP BY region_code, branch_code, branch
+),
+
+branch_agg AS (
+    SELECT
+        region_code,
+        json_agg(
+            json_build_object(
+                'branch_code', branch_code,
+                'branch', branch,
+                'jumlah_tiket', jumlah_tiket
+            )
+            ORDER BY jumlah_tiket DESC, branch
+        ) AS branch
+    FROM branch_total
+    GROUP BY region_code
+)
+
+SELECT
+    rt.region_code,
+    rt.region,
+    rt.jumlah_tiket_region,
+    rt.total_gabungan,
+    COALESCE(ba.branch, '[]'::json) AS branch,
+    rgd.geometry
+FROM region_total rt
+JOIN dimension.region_dimension rgd
+  ON rgd.code::text = rt.region_code::text
+LEFT JOIN branch_agg ba
+  ON ba.region_code = rt.region_code
+ORDER BY rt.region_code;`,
+
+      metric: `WITH source_data AS (
+    SELECT
+        CASE
+            WHEN source = 'Web Form' THEN 'SOURCE_WEB_FORM'
+            WHEN source = 'Mail Complaint' THEN 'SOURCE_WEB_FORM'
+            WHEN source = 'FROM OTHER DEPT' THEN 'SOURCE_OTHER_DEPT'
+            ELSE source
+        END AS channel,
+        agent_id
+    FROM gold.ticket
+)
+
+SELECT
+    channel,
+    COUNT(agent_id) AS total,
+    ROUND(
+        COUNT(agent_id) * 100.0
+        / SUM(COUNT(agent_id)) OVER (),
+        2
+    ) AS percentage
+FROM source_data
+WHERE channel IN (
+    'SOURCE_WEB_FORM',
+    'SOURCE_OTHER_DEPT',
+    'SOURCE_MAIL_COMPLAINT',
+    'SOURCE_INTERNAL_TIP',
+    'SOURCE_FIELD_REPORT'
+)
+GROUP BY channel
+ORDER BY total DESC;`,
+
+      mabes: `WITH latest_routing AS (
+    SELECT DISTINCT ON (tr.agent_id)
+        tr.agent_id,
+        tr.region,
+        tr.handling_dept,
+        tr.handling_level,
+        tr.updated_at
+    FROM ops.ticket_routing tr
+    LEFT JOIN gold.ticket t ON t.id = tr.ticket_id
+    ORDER BY
+        tr.agent_id,
+        tr.updated_at DESC
+)
+
+SELECT
+    CASE
+        WHEN handling_dept = 'COMPLIANCE'
+             AND handling_level = 'REGIONAL'
+            THEN UPPER(region)
+        WHEN handling_dept = 'COMPLIANCE'
+             AND handling_level = 'HEADQUARTERS'
+            THEN 'COMPLIANCE HQ UNIT'
+    END AS unit,
+    COUNT(DISTINCT agent_id) AS jumlah
+FROM latest_routing
+WHERE handling_dept = 'COMPLIANCE'
+  AND handling_level IN ('REGIONAL', 'HEADQUARTERS')
+GROUP BY 1
+ORDER BY jumlah DESC;`
+    };
+
+    // Inject SQL into tooltip pre elements
+    document.getElementById('sqlQuery1').textContent = SQL_QUERIES.map;
+    document.getElementById('sqlQuery2').textContent = SQL_QUERIES.metric;
+    document.getElementById('sqlQuery3').textContent = SQL_QUERIES.mabes;
+
+    /* --------------------------------------------------
+       DATA FROM JSON FILES (inlined)
+    -------------------------------------------------- */
+    const METRIC_DATA = [
+      { sumber: 'SUMBER QR CODE', total: 12401, persentase: 96.57 },
+      { sumber: 'SUMBER SATKER LAIN', total: 179, persentase: 1.39 },
+      { sumber: 'SUMBER SURAT DUMAS', total: 149, persentase: 1.16 },
+      { sumber: 'SUMBER LI', total: 57, persentase: 0.44 },
+      { sumber: 'SUMBER INFOSUS', total: 56, persentase: 0.44 },
+    ];
+
+    const MABES_DATA = [
+      { unit: 'BIRO PAMINAL', jumlah: 413 },
+      { unit: 'POLDA METRO JAYA', jumlah: 295 },
+      { unit: 'POLDA SUMATERA UTARA', jumlah: 152 },
+      { unit: 'POLDA PAPUA', jumlah: 138 },
+      { unit: 'POLDA JAWA TIMUR', jumlah: 130 },
+      { unit: 'POLDA JAWA BARAT', jumlah: 129 },
+      { unit: 'POLDA SULAWESI SELATAN', jumlah: 126 },
+      { unit: 'POLDA LAMPUNG', jumlah: 96 },
+      { unit: 'POLDA JAWA TENGAH', jumlah: 87 },
+      { unit: 'POLDA KALIMANTAN SELATAN', jumlah: 78 },
+      { unit: 'POLDA SUMATERA SELATAN', jumlah: 74 },
+      { unit: 'POLDA BANTEN', jumlah: 72 },
+      { unit: 'POLDA ACEH', jumlah: 71 },
+      { unit: 'POLDA JAMBI', jumlah: 63 },
+      { unit: 'POLDA BALI', jumlah: 60 },
+      { unit: 'POLDA RIAU', jumlah: 59 },
+      { unit: 'POLDA KALIMANTAN TIMUR', jumlah: 57 },
+      { unit: 'POLDA SUMATERA BARAT', jumlah: 55 },
+      { unit: 'POLDA NUSA TENGGARA TIMUR', jumlah: 53 },
+      { unit: 'POLDA MALUKU UTARA', jumlah: 47 },
+      { unit: 'POLDA KALIMANTAN BARAT', jumlah: 47 },
+      { unit: 'POLDA SULAWESI TENGGARA', jumlah: 44 },
+      { unit: 'POLDA GORONTALO', jumlah: 44 },
+      { unit: 'POLDA SULAWESI UTARA', jumlah: 43 },
+      { unit: 'POLDA BENGKULU', jumlah: 43 },
+      { unit: 'POLDA MALUKU', jumlah: 41 },
+      { unit: 'POLDA SULAWESI BARAT', jumlah: 35 },
+      { unit: 'POLDA PAPUA BARAT', jumlah: 35 },
+      { unit: 'POLDA SULAWESI TENGAH', jumlah: 34 },
+      { unit: 'POLDA KALIMANTAN TENGAH', jumlah: 30 },
+      { unit: 'POLDA D.I. YOGYAKARTA', jumlah: 28 },
+      { unit: 'POLDA KALIMANTAN UTARA', jumlah: 25 },
+      { unit: 'POLDA PAPUA BARAT DAYA', jumlah: 23 },
+      { unit: 'POLDA KEP. BANGKA BELITUNG', jumlah: 20 },
+      { unit: 'POLDA KEPULAUAN RIAU', jumlah: 16 },
+      { unit: 'POLDA NTB', jumlah: 9 },
+    ];
+
+    /* --------------------------------------------------
+       VIZ 2 — Metric Sumber
+    -------------------------------------------------- */
+    (function buildMetric() {
+      const container = document.getElementById('metricContainer');
+      const colors = ['pct-high', 'pct-med', 'pct-low', 'pct-xlow', 'pct-xlow'];
+      METRIC_DATA.forEach((d, i) => {
+        const label = d.sumber.replace('SUMBER ', '');
+        container.innerHTML += `
+      <div class="metric-item">
+        <div class="metric-item-label">${label}</div>
+        <div class="metric-item-value">${d.total.toLocaleString('id-ID')}</div>
+        <span class="metric-item-pct ${colors[i]}">${d.persentase}%</span>
+      </div>`;
+      });
+    })();
+
+    /* --------------------------------------------------
+       VIZ 3 — Penanganan di MABES/POLDA
+    -------------------------------------------------- */
+    (function buildMabes() {
+      const container = document.getElementById('mabesContainer');
+      const max = MABES_DATA[0].jumlah;
+      MABES_DATA.forEach(d => {
+        const pct = ((d.jumlah / max) * 100).toFixed(1);
+        const label = d.unit
+          .replace('POLDA ', 'Polda ')
+          .replace('BIRO ', 'Biro ');
+        container.innerHTML += `
+      <div class="h-bar-row">
+        <div class="h-bar-label" title="${d.unit}">${label}</div>
+        <div class="h-bar-track">
+          <div class="h-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#ef4444,#dc2626);"></div>
+        </div>
+        <div class="h-bar-val">${d.jumlah}</div>
+      </div>`;
+      });
+    })();
+
+    /* --------------------------------------------------
+       Pertimbangan Henti Lidik (dummy)
+    -------------------------------------------------- */
+    (function buildHenti() {
+      const data = [
+        { label: 'Pendumas cabut laporan', val: 346 },
+        { label: 'Tidak cukup bukti', val: 189 },
+        { label: 'Terlapor bukan anggota Polri', val: 3 },
+        { label: 'Terlapor telah pensiun', val: 1 },
+      ];
+      const max = data[0].val;
+      const container = document.getElementById('hentiContainer');
+      data.forEach(d => {
+        const pct = ((d.val / max) * 100).toFixed(1);
+        container.innerHTML += `
+      <div class="progress-row">
+        <div class="progress-top">
+          <span>${d.label}</span>
+          <span>${d.val}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#1a56db,#3b82f6);"></div>
+        </div>
+      </div>`;
+      });
+    })();
+
+    /* --------------------------------------------------
+       Tujuan Limpah Paminal (dummy)
+    -------------------------------------------------- */
+    (function buildLimpah() {
+      const data = [
+        { fungsi: 'PROVOS', satker: 'KABAG GAKKUM BIRO PROVOS', jumlah: 29 },
+        { fungsi: 'WABPROF', satker: 'POLDA METRO JAYA SUBBID WABPROF', jumlah: 25 },
+        { fungsi: 'WABPROF', satker: 'KABAG GAKETIKA BIRO WABPROF', jumlah: 24 },
+        { fungsi: 'WASSIDIK', satker: 'POLDA JAWA TIMUR SUBBID WASSIDIK', jumlah: 18 },
+        { fungsi: 'PROVOS', satker: 'POLDA SULAWESI SELATAN PROVOS', jumlah: 15 },
+      ];
+      const tbl = document.getElementById('limpahTable');
+      tbl.innerHTML = `
+    <thead>
+      <tr>
+        <th>Fungsi</th>
+        <th>Satker</th>
+        <th style="text-align:right">Jumlah</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${data.map(d => `
+        <tr>
+          <td><strong>${d.fungsi}</strong></td>
+          <td>${d.satker}</td>
+          <td class="num">${d.jumlah}</td>
+        </tr>`).join('')}
+    </tbody>`;
+    })();
+
+    /* --------------------------------------------------
+       Sub Kategori (dummy)
+    -------------------------------------------------- */
+    (function buildSubKat() {
+      const data = [
+        { label: 'Tindak pidana terhadap kekayaan (property crimes)', val: 45 },
+        { label: 'Kedisiplinan dalam melaksanakan tugas', val: 38 },
+        { label: 'Pelanggaran pada tahap penyelidikan', val: 29 },
+        { label: 'Pelayanan yang tidak profesional', val: 22 },
+        { label: 'Akuntabilitas & transparansi layanan', val: 17 },
+        { label: 'Perilaku merendahkan martabat manusia', val: 11 },
+      ];
+      const max = data[0].val;
+      const container = document.getElementById('subKatContainer');
+      data.forEach(d => {
+        const pct = ((d.val / max) * 100).toFixed(1);
+        container.innerHTML += `
+      <div class="progress-row">
+        <div class="progress-top">
+          <span style="font-size:12px">${d.label}</span>
+          <span>${d.val}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#f59e0b,#d97706);"></div>
+        </div>
+      </div>`;
+      });
+    })();
+
+    /* --------------------------------------------------
+       Wujud Perbuatan (dummy)
+    -------------------------------------------------- */
+    (function buildWujud() {
+      const data = [
+        { label: 'Menggunakan identitas Polri untuk intimidasi di medsos', val: 3 },
+        { label: 'Pemerasan (extortion)', val: 2 },
+        { label: 'Meminta imbalan di luar ketentuan pelayanan publik', val: 2 },
+        { label: 'Menggunakan kata-kata merendahkan', val: 1 },
+        { label: 'Menghasut kerusuhan atau kekerasan massal', val: 1 },
+        { label: 'Penyelidikan tidak profesional', val: 1 },
+      ];
+      const max = data[0].val;
+      const container = document.getElementById('wujudContainer');
+      data.forEach(d => {
+        const pct = ((d.val / max) * 100).toFixed(1);
+        container.innerHTML += `
+      <div class="progress-row">
+        <div class="progress-top">
+          <span style="font-size:12px">${d.label}</span>
+          <span>${d.val}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#0d9488,#14b8a6);"></div>
+        </div>
+      </div>`;
+      });
+    })();
+
+    /* --------------------------------------------------
+       VIZ 4 — Kategori Pelanggaran Donut-bar
+    -------------------------------------------------- */
+    (function buildKategori() {
+      const ctx = document.getElementById('kategoriChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Pelanggaran etika publik & ruang digital',
+            'Pelanggaran hukum / tindak pidana',
+            'Pelayanan kepolisian',
+            'Tugas kedinasan kepolisian',
+            'Pelanggaran martabat manusia & HAM',
+            'Penanganan perkara pidana',
+          ],
+          datasets: [{
+            label: 'Jumlah Laporan',
+            data: [320, 280, 210, 155, 90, 65],
+            backgroundColor: [
+              '#3b82f6', '#6366f1', '#8b5cf6', '#a78bfa', '#c4b5fd', '#ddd6fe'
+            ],
+            borderRadius: 6,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              grid: { color: '#f1f5f9' },
+              ticks: { color: '#94a3b8', font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: '#475569',
+                font: { size: 11 },
+                callback: function (val, idx) {
+                  const label = this.getLabelForValue(val);
+                  return label.length > 32 ? label.substr(0, 32) + '…' : label;
+                }
+              }
+            }
+          }
+        }
+      });
+    })();
+
+    /* --------------------------------------------------
+       VIZ 5 — Tren Bulanan
+    -------------------------------------------------- */
+    (function buildTren() {
+      const ctx = document.getElementById('trenChart').getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+      gradient.addColorStop(0, 'rgba(59,130,246,.35)');
+      gradient.addColorStop(1, 'rgba(59,130,246,0)');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+          datasets: [{
+            label: 'Laporan Masuk',
+            data: [820, 950, 1100, 890, 1240, 1180, 1350, 1020, 980, 1150, 1280, 882],
+            borderColor: '#3b82f6',
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#3b82f6',
+            pointRadius: 4,
+            pointHoverRadius: 7,
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: { mode: 'index', intersect: false }
+          },
+          scales: {
+            x: { grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 11 } } },
+            y: { grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 11 } } }
+          }
+        }
+      });
+    })();
+
+    /* --------------------------------------------------
+       VIZ 6 — Status Penyelesaian (Doughnut)
+    -------------------------------------------------- */
+    (function buildStatus() {
+      const ctx = document.getElementById('statusChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Selesai', 'Diproses', 'Ditolak', 'Menunggu'],
+          datasets: [{
+            data: [9834, 1247, 562, 1199],
+            backgroundColor: ['#16a34a', '#3b82f6', '#dc2626', '#f59e0b'],
+            borderWidth: 0,
+            hoverOffset: 8,
+          }]
+        },
+        options: {
+          responsive: true,
+          cutout: '65%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#475569', font: { size: 12 }, padding: 16 }
+            }
+          }
+        }
+      });
+    })();
+
+    /* VIZ 1 — Map is now a static image (Peta.png) */
+    (function initMap() {
+      return; // static image used instead
+      // Parse Peta.json inline — we only embed the key data (polda_code, polda, jumlah_laporan_polda, total_gabungan, polres)
+      // The full geometry from the JSON is WKB binary; we use a simplified GeoJSON of Indonesia Provinces
+      // We overlay colors based on jumlah_laporan_polda values
+
+      const poldaData = [
+        { code: 6002, name: 'POLDA ACEH', laporan: 66, total: 123, polres: [{ n: 'POLRES ACEH BARAT', j: 7 }, { n: 'POLRESTA BANDA ACEH', j: 6 }, { n: 'POLRES ACEH TAMIANG', j: 6 }, { n: 'POLRES GAYO LUES', j: 5 }, { n: 'POLRES ACEH BESAR', j: 4 }] },
+        { code: 6003, name: 'POLDA SUMATERA UTARA', laporan: 152, total: 246, polres: [{ n: 'POLRESTABES MEDAN', j: 19 }, { n: 'POLRES ASAHAN', j: 7 }, { n: 'POLRES DELI SERDANG', j: 7 }, { n: 'POLRES BATU BARA', j: 6 }, { n: 'POLRES SAMOSIR', j: 6 }] },
+        { code: 6004, name: 'POLDA SUMATERA BARAT', laporan: 55, total: 76, polres: [{ n: 'POLRESTA PADANG', j: 7 }, { n: 'POLRES PASAMAN BARAT', j: 3 }, { n: 'POLRES PADANG PARIAMAN', j: 2 }, { n: 'POLRES PESISIR SELATAN', j: 2 }] },
+        { code: 6005, name: 'POLDA RIAU', laporan: 59, total: 91, polres: [{ n: 'POLRESTABES PEKANBARU', j: 12 }, { n: 'POLRES KAMPAR', j: 8 }, { n: 'POLRES ROKAN HULU', j: 6 }] },
+        { code: 6006, name: 'POLDA JAMBI', laporan: 63, total: 98, polres: [{ n: 'POLRESTA JAMBI', j: 10 }, { n: 'POLRES BATANGHARI', j: 7 }, { n: 'POLRES MUARO JAMBI', j: 5 }] },
+        { code: 6007, name: 'POLDA SUMATERA SELATAN', laporan: 74, total: 115, polres: [{ n: 'POLRESTABES PALEMBANG', j: 14 }, { n: 'POLRES MUSI BANYUASIN', j: 9 }, { n: 'POLRES OKU', j: 6 }] },
+        { code: 6008, name: 'POLDA BENGKULU', laporan: 43, total: 68, polres: [{ n: 'POLRESTA BENGKULU', j: 9 }, { n: 'POLRES SELUMA', j: 5 }, { n: 'POLRES REJANG LEBONG', j: 4 }] },
+        { code: 6009, name: 'POLDA LAMPUNG', laporan: 96, total: 148, polres: [{ n: 'POLRESTA BANDAR LAMPUNG', j: 18 }, { n: 'POLRES LAMPUNG SELATAN', j: 11 }, { n: 'POLRES LAMPUNG TENGAH', j: 9 }] },
+        { code: 6010, name: 'POLDA METRO JAYA', laporan: 295, total: 432, polres: [{ n: 'POLRES METRO JAKARTA PUSAT', j: 45 }, { n: 'POLRES METRO JAKARTA SELATAN', j: 38 }, { n: 'POLRES METRO JAKARTA UTARA', j: 32 }] },
+        { code: 6011, name: 'POLDA JAWA BARAT', laporan: 129, total: 198, polres: [{ n: 'POLRESTABES BANDUNG', j: 22 }, { n: 'POLRES BEKASI', j: 18 }, { n: 'POLRES BOGOR', j: 14 }] },
+        { code: 6012, name: 'POLDA JAWA TENGAH', laporan: 87, total: 134, polres: [{ n: 'POLRESTABES SEMARANG', j: 15 }, { n: 'POLRES BANYUMAS', j: 9 }, { n: 'POLRES SOLO', j: 8 }] },
+        { code: 6013, name: 'POLDA D.I. YOGYAKARTA', laporan: 28, total: 44, polres: [{ n: 'POLRESTA YOGYAKARTA', j: 8 }, { n: 'POLRES SLEMAN', j: 6 }, { n: 'POLRES BANTUL', j: 5 }] },
+        { code: 6014, name: 'POLDA JAWA TIMUR', laporan: 130, total: 201, polres: [{ n: 'POLRESTABES SURABAYA', j: 24 }, { n: 'POLRES MALANG', j: 15 }, { n: 'POLRES SIDOARJO', j: 12 }] },
+        { code: 6015, name: 'POLDA BALI', laporan: 60, total: 93, polres: [{ n: 'POLRESTA DENPASAR', j: 14 }, { n: 'POLRES BADUNG', j: 9 }, { n: 'POLRES GIANYAR', j: 7 }] },
+        { code: 6016, name: 'POLDA NUSA TENGGARA BARAT', laporan: 9, total: 15, polres: [{ n: 'POLRESTA MATARAM', j: 4 }, { n: 'POLRES LOMBOK TENGAH', j: 2 }] },
+        { code: 6017, name: 'POLDA NUSA TENGGARA TIMUR', laporan: 53, total: 82, polres: [{ n: 'POLRESTA KUPANG', j: 10 }, { n: 'POLRES ENDE', j: 6 }, { n: 'POLRES SIKKA', j: 5 }] },
+        { code: 6018, name: 'POLDA KALIMANTAN BARAT', laporan: 47, total: 73, polres: [{ n: 'POLRESTA PONTIANAK', j: 9 }, { n: 'POLRES SAMBAS', j: 6 }, { n: 'POLRES SANGGAU', j: 5 }] },
+        { code: 6019, name: 'POLDA KALIMANTAN TENGAH', laporan: 30, total: 47, polres: [{ n: 'POLRESTA PALANGKARAYA', j: 7 }, { n: 'POLRES KOTAWARINGIN BARAT', j: 5 }] },
+        { code: 6020, name: 'POLDA KALIMANTAN SELATAN', laporan: 78, total: 121, polres: [{ n: 'POLRESTA BANJARMASIN', j: 15 }, { n: 'POLRES BANJAR', j: 10 }, { n: 'POLRES HULU SUNGAI SELATAN', j: 8 }] },
+        { code: 6021, name: 'POLDA KALIMANTAN TIMUR', laporan: 57, total: 88, polres: [{ n: 'POLRESTA SAMARINDA', j: 11 }, { n: 'POLRESTA BALIKPAPAN', j: 10 }, { n: 'POLRES KUTAI KARTANEGARA', j: 8 }] },
+        { code: 6022, name: 'POLDA SULAWESI UTARA', laporan: 43, total: 67, polres: [{ n: 'POLRESTA MANADO', j: 9 }, { n: 'POLRES MINAHASA', j: 6 }, { n: 'POLRES BITUNG', j: 5 }] },
+        { code: 6023, name: 'POLDA SULAWESI TENGAH', laporan: 34, total: 53, polres: [{ n: 'POLRESTA PALU', j: 8 }, { n: 'POLRES DONGGALA', j: 5 }] },
+        { code: 6024, name: 'POLDA SULAWESI SELATAN', laporan: 126, total: 195, polres: [{ n: 'POLRESTABES MAKASSAR', j: 22 }, { n: 'POLRES GOWA', j: 14 }, { n: 'POLRES BONE', j: 11 }] },
+        { code: 6025, name: 'POLDA SULAWESI TENGGARA', laporan: 44, total: 68, polres: [{ n: 'POLRESTA KENDARI', j: 9 }, { n: 'POLRES KONAWE', j: 6 }] },
+        { code: 6026, name: 'POLDA MALUKU', laporan: 41, total: 64, polres: [{ n: 'POLRESTA AMBON', j: 10 }, { n: 'POLRES MALUKU TENGAH', j: 7 }] },
+        { code: 6027, name: 'POLDA PAPUA', laporan: 138, total: 213, polres: [{ n: 'POLRESTA JAYAPURA', j: 22 }, { n: 'POLRES MIMIKA', j: 14 }, { n: 'POLRES MERAUKE', j: 11 }] },
+        { code: 6028, name: 'POLDA BANTEN', laporan: 72, total: 111, polres: [{ n: 'POLRESTA SERANG', j: 13 }, { n: 'POLRES TANGERANG', j: 10 }, { n: 'POLRES LEBAK', j: 8 }] },
+        { code: 6029, name: 'POLDA GORONTALO', laporan: 44, total: 68, polres: [{ n: 'POLRESTA GORONTALO', j: 10 }, { n: 'POLRES BOALEMO', j: 6 }] },
+        { code: 6030, name: 'POLDA KEP. BANGKA BELITUNG', laporan: 20, total: 31, polres: [{ n: 'POLRESTA PANGKAL PINANG', j: 5 }, { n: 'POLRES BANGKA', j: 4 }] },
+        { code: 6031, name: 'POLDA KEPULAUAN RIAU', laporan: 16, total: 25, polres: [{ n: 'POLRESTA BARELANG', j: 5 }, { n: 'POLRES BINTAN', j: 3 }] },
+        { code: 6032, name: 'POLDA PAPUA BARAT', laporan: 35, total: 54, polres: [{ n: 'POLRESTA SORONG', j: 8 }, { n: 'POLRES MANOKWARI', j: 6 }] },
+        { code: 6033, name: 'POLDA SULAWESI BARAT', laporan: 35, total: 54, polres: [{ n: 'POLRES MAMUJU', j: 8 }, { n: 'POLRES POLEWALI MANDAR', j: 6 }] },
+        { code: 6034, name: 'POLDA MALUKU UTARA', laporan: 47, total: 73, polres: [{ n: 'POLRES TERNATE', j: 10 }, { n: 'POLRES TIDORE KEPULAUAN', j: 7 }] },
+        { code: 6035, name: 'POLDA KALIMANTAN UTARA', laporan: 25, total: 39, polres: [{ n: 'POLRESTA TARAKAN', j: 7 }, { n: 'POLRES NUNUKAN', j: 5 }] },
+      ];
+
+      // Build lookup by name
+      const poldaLookup = {};
+      poldaData.forEach(d => {
+        // Key by short province name for GeoJSON matching
+        poldaLookup[d.name] = d;
+      });
+
+      const values = poldaData.map(d => d.laporan);
+      const minVal = Math.min(...values);
+      const maxVal = Math.max(...values);
+
+      function getColor(val) {
+        const t = (val - minVal) / (maxVal - minVal);
+        if (t < 0.2) return '#dbeafe';
+        if (t < 0.4) return '#93c5fd';
+        if (t < 0.6) return '#3b82f6';
+        if (t < 0.8) return '#f59e0b';
+        return '#dc2626';
+      }
+
+      const map = L.map('map', {
+        zoomControl: true,
+        scrollWheelZoom: false,
+        center: [-2, 118],
+        zoom: 4,
+      });
+
+      // Light tile layer
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 8,
+      }).addTo(map);
+
+      // Fetch Indonesia GeoJSON (province level)
+      fetch('https://raw.githubusercontent.com/superpikar/indonesia-geojson/master/indonesia-province.geojson')
+        .then(r => r.json())
+        .then(geojson => {
+          // Build name matching map
+          const nameMap = {
+            'Aceh': 'POLDA ACEH',
+            'Sumatera Utara': 'POLDA SUMATERA UTARA',
+            'Sumatera Barat': 'POLDA SUMATERA BARAT',
+            'Riau': 'POLDA RIAU',
+            'Kepulauan Riau': 'POLDA KEPULAUAN RIAU',
+            'Jambi': 'POLDA JAMBI',
+            'Sumatera Selatan': 'POLDA SUMATERA SELATAN',
+            'Kepulauan Bangka Belitung': 'POLDA KEP. BANGKA BELITUNG',
+            'Bengkulu': 'POLDA BENGKULU',
+            'Lampung': 'POLDA LAMPUNG',
+            'DKI Jakarta': 'POLDA METRO JAYA',
+            'Banten': 'POLDA BANTEN',
+            'Jawa Barat': 'POLDA JAWA BARAT',
+            'Jawa Tengah': 'POLDA JAWA TENGAH',
+            'DI Yogyakarta': 'POLDA D.I. YOGYAKARTA',
+            'Jawa Timur': 'POLDA JAWA TIMUR',
+            'Bali': 'POLDA BALI',
+            'Nusa Tenggara Barat': 'POLDA NUSA TENGGARA BARAT',
+            'Nusa Tenggara Timur': 'POLDA NUSA TENGGARA TIMUR',
+            'Kalimantan Barat': 'POLDA KALIMANTAN BARAT',
+            'Kalimantan Tengah': 'POLDA KALIMANTAN TENGAH',
+            'Kalimantan Selatan': 'POLDA KALIMANTAN SELATAN',
+            'Kalimantan Timur': 'POLDA KALIMANTAN TIMUR',
+            'Kalimantan Utara': 'POLDA KALIMANTAN UTARA',
+            'Sulawesi Utara': 'POLDA SULAWESI UTARA',
+            'Gorontalo': 'POLDA GORONTALO',
+            'Sulawesi Tengah': 'POLDA SULAWESI TENGAH',
+            'Sulawesi Barat': 'POLDA SULAWESI BARAT',
+            'Sulawesi Selatan': 'POLDA SULAWESI SELATAN',
+            'Sulawesi Tenggara': 'POLDA SULAWESI TENGGARA',
+            'Maluku Utara': 'POLDA MALUKU UTARA',
+            'Maluku': 'POLDA MALUKU',
+            'Papua Barat': 'POLDA PAPUA BARAT',
+            'Papua': 'POLDA PAPUA',
+          };
+
+          L.geoJSON(geojson, {
+            style: function (feature) {
+              const provName = feature.properties.name || feature.properties.Propinsi || '';
+              const poldaName = nameMap[provName] || '';
+              const d = poldaLookup[poldaName];
+              const color = d ? getColor(d.laporan) : '#e2e8f0';
+              return {
+                fillColor: color,
+                weight: 1,
+                opacity: 1,
+                color: '#ffffff',
+                fillOpacity: 0.85,
+              };
+            },
+            onEachFeature: function (feature, layer) {
+              const provName = feature.properties.name || feature.properties.Propinsi || '';
+              const poldaName = nameMap[provName] || '';
+              const d = poldaLookup[poldaName];
+
+              layer.on({
+                mouseover: function (e) {
+                  e.target.setStyle({ weight: 2.5, fillOpacity: 1, color: '#1a56db' });
+                },
+                mouseout: function (e) {
+                  e.target.setStyle({ weight: 1, fillOpacity: 0.85, color: '#ffffff' });
+                },
+                click: function (e) {
+                  if (!d) return;
+                  const polresList = d.polres.slice(0, 5).map(p =>
+                    `<li><span>${p.n}</span><span style="font-weight:700">${p.j}</span></li>`
+                  ).join('');
+                  const popup = `
+                <div class="polda-popup">
+                  <h4>${d.name}</h4>
+                  <p>Laporan Polda: <strong>${d.laporan}</strong></p>
+                  <p>Total Gabungan: <strong>${d.total}</strong></p>
+                  <p style="font-size:11px;color:#64748b;margin-top:8px;">Top 5 Polres:</p>
+                  <ul>${polresList}</ul>
+                </div>`;
+                  L.popup({ maxWidth: 280 })
+                    .setLatLng(e.latlng)
+                    .setContent(popup)
+                    .openOn(map);
+                }
+              });
+
+              if (d) {
+                layer.bindTooltip(`<strong>${d.name}</strong><br/>Laporan: ${d.laporan}`, {
+                  sticky: true, className: 'leaflet-tooltip'
+                });
+              }
+            }
+          }).addTo(map);
+        })
+        .catch(() => {
+          document.getElementById('map').innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-size:14px;">Gagal memuat peta. Cek koneksi internet.</div>';
+        });
+    })();
+  </script>
+
+</body>
+
+</html>
